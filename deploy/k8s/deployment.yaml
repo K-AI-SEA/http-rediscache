@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: cache
-          image: bklooste/http-rediscache:0.1   # pin an explicit version
+          image: bklooste/http-rediscache:0.2   # pin an explicit version
           ports:
             - containerPort: 8080
           env:
@@ -29,8 +29,8 @@ spec:
             httpGet: { path: /health, port: 8080 }
             initialDelaySeconds: 10
           resources:
-            requests: { cpu: 50m, memory: 64Mi }
-            limits: { memory: 256Mi }
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { memory: 128Mi }   # bodies are held in memory while they pass through
           securityContext:
             runAsNonRoot: true
             readOnlyRootFilesystem: true

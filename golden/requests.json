@@ -1,0 +1,3333 @@
+[
+ {
+  "case": {
+   "name": "plain",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fplain",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/plain",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:AC05BDB60F58E69E541F23560F9FF2FED684C0C9FBF00CC0597A6BFB008FB71E:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:AC05BDB60F58E69E541F23560F9FF2FED684C0C9FBF00CC0597A6BFB008FB71E:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "no path",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:84F81ABDBF727E7D34C8164D9FB5CD503B4509454FDA6FECD99EF704EA491B97:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:84F81ABDBF727E7D34C8164D9FB5CD503B4509454FDA6FECD99EF704EA491B97:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "scheme-less",
+   "method": "GET",
+   "target": "/cache?url=upstream%3A8080%2Fbare",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/bare",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:C438571CBADB7B7CE902C7CBB66E972601C095C6BFBD364AD4043DD97996F3C5:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:C438571CBADB7B7CE902C7CBB66E972601C095C6BFBD364AD4043DD97996F3C5:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "unencoded url",
+   "method": "GET",
+   "target": "/cache?url=http://upstream:8080/raw&a=1",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/raw?a=1",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:7CB4A63733ACC638DE2BC56A3E409D5403BDDB714DD1429A50C903F15020388E:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:7CB4A63733ACC638DE2BC56A3E409D5403BDDB714DD1429A50C903F15020388E:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "host and scheme case",
+   "method": "GET",
+   "target": "/cache?url=HTTP%3A%2F%2FUpStream%3A8080%2FCase",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/Case",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:4A4F6FB7B00129F97963F0C712A5C3D82B5AE13EECD039F9746E3B7DBC0231D3:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:4A4F6FB7B00129F97963F0C712A5C3D82B5AE13EECD039F9746E3B7DBC0231D3:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "dot segments",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fa%2F..%2Fb%2F.%2Fc",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/b/c",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:5441D26D11179492CC0B32360A25EED0DD59D43F8B23161DBA42211529040095:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:5441D26D11179492CC0B32360A25EED0DD59D43F8B23161DBA42211529040095:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "encoded path",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fa%2520b%2Fc%252Fd",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/a%20b/c%2Fd",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:42716A3CE80AE3E1A89F667FF81A0D7D9F38648F13A2BC59E6DFC399FAD29D40:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:42716A3CE80AE3E1A89F667FF81A0D7D9F38648F13A2BC59E6DFC399FAD29D40:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "space and unicode in path",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fa%20b%2F%C3%A9",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/a%20b/%C3%A9",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:26DCF296BA735716B21C3D809C93DDBBFF26FCA093765EE0ACB2506AEC69949C:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:26DCF296BA735716B21C3D809C93DDBBFF26FCA093765EE0ACB2506AEC69949C:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "fragment",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Ffrag%3Fa%3D1%23top",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/frag?a=1",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:B18143CFD49EA335D4A0F1F280D1DA45CABFB04FF0D1ED1C77275B714411C5D9:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:B18143CFD49EA335D4A0F1F280D1DA45CABFB04FF0D1ED1C77275B714411C5D9:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "query inside url",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fq%3Fpage%3D2%26x%3D1&y=3",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/q?page=2&x=1&y=3",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:510F6A595DACD673D98BFC377095F5AC45A470D992DF7AFC7187498CBA079529:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:510F6A595DACD673D98BFC377095F5AC45A470D992DF7AFC7187498CBA079529:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "query inside url as cacheVar",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fq2%3Fpage%3D2&cacheVar=page",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/q2?page=2",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:9D5B74EE62C21724D1FC5E8549699271ECDA9B231437358971844E0969FAC11A:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:9D5B74EE62C21724D1FC5E8549699271ECDA9B231437358971844E0969FAC11A:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "same name inside and outside",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fq3%3Fa%3D1&a=2&cacheVar=a",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/q3?a=1&a=2",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:36FB2D70C3B5D0E2066A7E6BDD3FF24B503B736167AA651C936B0BBE8F892B7C:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:36FB2D70C3B5D0E2066A7E6BDD3FF24B503B736167AA651C936B0BBE8F892B7C:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "repeated and interleaved",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fmulti&a=1&b=2&a=3&cacheVar=a",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/multi?a=1&a=3&b=2",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:F0675EFF8647E0C20C1DF113ADFE50F20958F0C9EC4027E0A166F82924C67E33:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:F0675EFF8647E0C20C1DF113ADFE50F20958F0C9EC4027E0A166F82924C67E33:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "names differing in case",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fcase&Brand=x&brand=y&cacheVar=BRAND",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/case?brand=x&brand=y",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:BBF00546E294FAC1C5115B3C6050ACF34521A14618B11BA6F5F64CA75C244DD4:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:BBF00546E294FAC1C5115B3C6050ACF34521A14618B11BA6F5F64CA75C244DD4:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "reserved names in another case",
+   "method": "GET",
+   "target": "/cache?URL=http%3A%2F%2Fupstream%3A8080%2Fres&CACHEVAR=a&TTL=77&a=1",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/res?URL=http%3A%2F%2Fupstream%3A8080%2Fres&CACHEVAR=a&TTL=77&a=1",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:F28F38DA590C7DD31196AA02B7BB9A276795B9D4C12FD5CBCC3527FE1BBFCB84:b",
+    "answer",
+    375
+   ],
+   [
+    "plat-cache:F28F38DA590C7DD31196AA02B7BB9A276795B9D4C12FD5CBCC3527FE1BBFCB84:m",
+    "<now>|77|text/plain",
+    375
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "empty values",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fempty&a=&b&&c=1&cacheVar=a&cacheVar=b&cacheVar=",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/empty?a=&b=&c=1",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:741FA8377ECAE86DA3C58A8C878AAC10C2DBCE8AC2EC650B09FAFCB4B405245A:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:741FA8377ECAE86DA3C58A8C878AAC10C2DBCE8AC2EC650B09FAFCB4B405245A:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "missing cacheVar",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fmissing&cacheVar=nope&cacheHeader=X-Nope",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/missing",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:904D0109CB8A10D10A2302A80C593146D2E28A52275C055C041B0A5978C652D7:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:904D0109CB8A10D10A2302A80C593146D2E28A52275C055C041B0A5978C652D7:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "cacheVar order",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Forder&cacheVar=b&cacheVar=a&cacheVar=C&a=1&b=2&c=3",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/order?a=1&b=2&c=3",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:26F56026A158D1AC1F698A0DCAFDAB95719309BD7A00A3ECCFEC0C44DE31FFC6:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:26F56026A158D1AC1F698A0DCAFDAB95719309BD7A00A3ECCFEC0C44DE31FFC6:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "plus, percent and symbols",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fsym&a=1+2&b=%2B%26%3D%25%23&c=!$'()*,;:@/?~-._[]&cacheVar=a&cacheVar=b&cacheVar=c",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/sym?a=1%202&b=%2B%26%3D%25%23&c=!$%27()*,;%3A@%2F%3F~-._%5B%5D",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:C892E47AB64D89C15B69B6A6B7462336A5DEE070B33857275AAB49FD25B171AC:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:C892E47AB64D89C15B69B6A6B7462336A5DEE070B33857275AAB49FD25B171AC:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "unicode value",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Funi&name=%C3%A9%E2%82%AC%F0%9F%8E%B2&cacheVar=name",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/uni?name=%C3%A9%E2%82%AC%F0%9F%8E%B2",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:BCC519F723D7A690458A2A1BC03373A7C49E628476681CE9BB1F523E67D9E757:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:BCC519F723D7A690458A2A1BC03373A7C49E628476681CE9BB1F523E67D9E757:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "equals in value",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Feq&a=b=c&cacheVar=a",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/eq?a=b%3Dc",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:6216A0F58B2550D6A5FC86BC64420664A11EA9F8E590BB231AC3CCD6E92AAFBF:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:6216A0F58B2550D6A5FC86BC64420664A11EA9F8E590BB231AC3CCD6E92AAFBF:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "bad percent",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fpct&a=100%&b=%zz&cacheVar=a&cacheVar=b",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/pct?a=100%25&b=%25zz",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:FCD9031C51BC04322E6898B32FD31EAF77AE9666B5CDFF7E0AB9508D88620674:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:FCD9031C51BC04322E6898B32FD31EAF77AE9666B5CDFF7E0AB9508D88620674:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "path case and trailing slash",
+   "method": "GET",
+   "target": "/Cache/?url=http%3A%2F%2Fupstream%3A8080%2Froute",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/route",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:7F35F7ED54287C7C1BE0B6D94746F79F9BADFCFF251164BFED8205B62A5176E6:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:7F35F7ED54287C7C1BE0B6D94746F79F9BADFCFF251164BFED8205B62A5176E6:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "headers",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fheaders&cacheHeader=X-User&cacheHeader=x-b",
+   "headers": {
+    "X-User": "42",
+    "X-B": "b",
+    "X-Trace": "t",
+    "Authorization": "Bearer a",
+    "Cookie": "c=1",
+    "User-Agent": "ua",
+    "Accept": "text/x",
+    "Content-Type": "text/plain",
+    "TE": "trailers",
+    "Keep-Alive": "5",
+    "Proxy-Connection": "x",
+    "Accept-Encoding": "gzip"
+   },
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/headers",
+    "headers": [
+     [
+      "accept",
+      "text/x"
+     ],
+     [
+      "authorization",
+      "Bearer a"
+     ],
+     [
+      "cookie",
+      "c=1"
+     ],
+     [
+      "host",
+      "upstream:8080"
+     ],
+     [
+      "user-agent",
+      "ua"
+     ],
+     [
+      "x-b",
+      "b"
+     ],
+     [
+      "x-trace",
+      "t"
+     ],
+     [
+      "x-user",
+      "42"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:6D99925C9C1F0BF0808E57A9F04EAD56E7C23D557A30C51FBFC5C406E505FA0B:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:6D99925C9C1F0BF0808E57A9F04EAD56E7C23D557A30C51FBFC5C406E505FA0B:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "json",
+   "method": "POST",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fjson&cacheVar=s&cacheVar=n&cacheVar=t&cacheVar=f&cacheVar=z&cacheVar=o&cacheVar=S",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"s\":\"a\\u00e9\\n\",\"n\":1.50,\"t\":true,\"f\":false,\"z\":null,\"o\":{\"a\":1}}",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "POST",
+    "target": "/json",
+    "headers": [
+     [
+      "content-length",
+      "66"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": "{\"s\":\"a\\u00e9\\n\",\"n\":1.50,\"t\":true,\"f\":false,\"z\":null,\"o\":{\"a\":1}}"
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:156D9860BBB1CA4BA1D3EC123F2B256C0977E740FE2037D3C5BF0213C7007CB5:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:156D9860BBB1CA4BA1D3EC123F2B256C0977E740FE2037D3C5BF0213C7007CB5:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "number forms",
+   "method": "POST",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fnum&cacheVar=a&cacheVar=b&cacheVar=c&cacheVar=d",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"a\":1E5,\"b\":1e-7,\"c\":123456789012345678901234567890,\"d\":-0.0}",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "POST",
+    "target": "/num",
+    "headers": [
+     [
+      "content-length",
+      "62"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": "{\"a\":1E5,\"b\":1e-7,\"c\":123456789012345678901234567890,\"d\":-0.0}"
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:F505B6BB9659BFFF6C6705703DDAE96D6B2F2FCA719FE6B486449FE3835A1F8C:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:F505B6BB9659BFFF6C6705703DDAE96D6B2F2FCA719FE6B486449FE3835A1F8C:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "query beats body",
+   "method": "POST",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fboth&cacheVar=a&a=q",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"a\":\"body\"}",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "POST",
+    "target": "/both?a=q",
+    "headers": [
+     [
+      "content-length",
+      "12"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": "{\"a\":\"body\"}"
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:24A4230BB73BAA7192D444A30BEFA7A94F1B1720EB0ED9D9FF6713E70CFFDDA2:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:24A4230BB73BAA7192D444A30BEFA7A94F1B1720EB0ED9D9FF6713E70CFFDDA2:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "duplicate fields",
+   "method": "POST",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fdup&cacheVar=a",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"a\":\"1\",\"a\":\"2\"}",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "POST",
+    "target": "/dup",
+    "headers": [
+     [
+      "content-length",
+      "17"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": "{\"a\":\"1\",\"a\":\"2\"}"
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:399498E09F85C5211CA11171AA1D934A8ECEB05DD1DB9422C14D59C9D4518D79:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:399498E09F85C5211CA11171AA1D934A8ECEB05DD1DB9422C14D59C9D4518D79:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "put",
+   "method": "PUT",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fput&cacheVar=id",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"id\":\"1\"}",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "PUT",
+    "target": "/put",
+    "headers": [
+     [
+      "content-length",
+      "10"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": "{\"id\":\"1\"}"
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:31BA6166F9D6FC1464542921262203DF5963B5A06797D505CD83CD087DE51C7B:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:31BA6166F9D6FC1464542921262203DF5963B5A06797D505CD83CD087DE51C7B:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "problem json",
+   "method": "POST",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fpj&cacheVar=id",
+   "headers": {
+    "Content-Type": "application/vnd.x+JSON; charset=utf-8"
+   },
+   "body": "{\"id\":\"1\"}",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "POST",
+    "target": "/pj",
+    "headers": [
+     [
+      "content-length",
+      "10"
+     ],
+     [
+      "content-type",
+      "application/vnd.x+JSON; charset=utf-8"
+     ],
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": "{\"id\":\"1\"}"
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:542D5A3D28976D346125DBE0630C04F4D5EB95AC4D0C92942AE16A3C08450895:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:542D5A3D28976D346125DBE0630C04F4D5EB95AC4D0C92942AE16A3C08450895:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "array body",
+   "method": "POST",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Farray",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "[1]",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "POST",
+    "target": "/array",
+    "headers": [
+     [
+      "content-length",
+      "3"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": "[1]"
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 2,
+  "redis": []
+ },
+ {
+  "case": {
+   "name": "text body",
+   "method": "POST",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Ftext",
+   "headers": {
+    "Content-Type": "text/plain"
+   },
+   "body": "hello",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "POST",
+    "target": "/text",
+    "headers": [
+     [
+      "content-length",
+      "5"
+     ],
+     [
+      "content-type",
+      "text/plain"
+     ],
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": "hello"
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 2,
+  "redis": []
+ },
+ {
+  "case": {
+   "name": "invalid json",
+   "method": "POST",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Finvalid",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"a\":1,}",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "POST",
+    "target": "/invalid",
+    "headers": [
+     [
+      "content-length",
+      "8"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": "{\"a\":1,}"
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 2,
+  "redis": []
+ },
+ {
+  "case": {
+   "name": "empty body",
+   "method": "POST",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fnobody",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "POST",
+    "target": "/nobody",
+    "headers": [
+     [
+      "content-length",
+      "0"
+     ],
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 2,
+  "redis": []
+ },
+ {
+  "case": {
+   "name": "ttl",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fttl&ttl=100",
+   "headers": {},
+   "body": "",
+   "response": {
+    "headers": {
+     "Cache-Control": "max-age=5"
+    }
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/ttl",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:1358BE0745ACBE03A1A65FABA03C5A9FB3F861353347F0E0DC439B2EC712FF72:b",
+    "answer",
+    400
+   ],
+   [
+    "plat-cache:1358BE0745ACBE03A1A65FABA03C5A9FB3F861353347F0E0DC439B2EC712FF72:m",
+    "<now>|100|text/plain",
+    400
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "ttl with a space and sign",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fttl2&ttl=%20%2B9",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/ttl2",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:8CEC2A89560BD6FBB68A27A4E8E1A05E15F3C4DD7CACA246978EDE8C5754E270:b",
+    "answer",
+    310
+   ],
+   [
+    "plat-cache:8CEC2A89560BD6FBB68A27A4E8E1A05E15F3C4DD7CACA246978EDE8C5754E270:m",
+    "<now>|9|text/plain",
+    310
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "ttl zero",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fttl3&ttl=0",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/ttl3",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:29EF199D08B39E74C6BCE7BC28955D2B6E01649080348F6133E8D978599A6507:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:29EF199D08B39E74C6BCE7BC28955D2B6E01649080348F6133E8D978599A6507:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "ttl not a number",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fttl4&ttl=5s",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/ttl4",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:6E6FB7F091EEF3E00A88049D6DA227E7B05FD27806B99B1D4E96A9E6A80A66D0:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:6E6FB7F091EEF3E00A88049D6DA227E7B05FD27806B99B1D4E96A9E6A80A66D0:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "max-age",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fma",
+   "headers": {},
+   "body": "",
+   "response": {
+    "headers": {
+     "Cache-Control": "public, max-age=120"
+    }
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/ma",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:89985764312FCEB4B10135B53BDA81346BB5743C6FEC9224FBEF730BEE74D1AA:b",
+    "answer",
+    420
+   ],
+   [
+    "plat-cache:89985764312FCEB4B10135B53BDA81346BB5743C6FEC9224FBEF730BEE74D1AA:m",
+    "<now>|120|text/plain",
+    420
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "s-maxage",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fsma",
+   "headers": {},
+   "body": "",
+   "response": {
+    "headers": {
+     "Cache-Control": "max-age=10, S-MaxAge=60"
+    }
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/sma",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:4B08559161AEA7280FD4DB5643134C47240E15D47847D586FF94B60AB6B5EEA6:b",
+    "answer",
+    360
+   ],
+   [
+    "plat-cache:4B08559161AEA7280FD4DB5643134C47240E15D47847D586FF94B60AB6B5EEA6:m",
+    "<now>|60|text/plain",
+    360
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "max-age zero",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fma0",
+   "headers": {},
+   "body": "",
+   "response": {
+    "headers": {
+     "Cache-Control": "max-age=0"
+    }
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/ma0",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 2,
+  "redis": []
+ },
+ {
+  "case": {
+   "name": "s-maxage zero",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fsma0",
+   "headers": {},
+   "body": "",
+   "response": {
+    "headers": {
+     "Cache-Control": "s-maxage=0, max-age=9"
+    }
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/sma0",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 2,
+  "redis": []
+ },
+ {
+  "case": {
+   "name": "max-age zero and ttl",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fma0t&ttl=7",
+   "headers": {},
+   "body": "",
+   "response": {
+    "headers": {
+     "Cache-Control": "max-age=0"
+    }
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/ma0t",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:B48B970A627482D6E9C83A8AB5676487A7B53FD5E4A62B1D1DA27AE23E1CD663:b",
+    "answer",
+    305
+   ],
+   [
+    "plat-cache:B48B970A627482D6E9C83A8AB5676487A7B53FD5E4A62B1D1DA27AE23E1CD663:m",
+    "<now>|7|text/plain",
+    305
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "no-store",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fns&ttl=100",
+   "headers": {},
+   "body": "",
+   "response": {
+    "headers": {
+     "Cache-Control": "no-store"
+    }
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/ns",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 2,
+  "redis": []
+ },
+ {
+  "case": {
+   "name": "private field",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fpf",
+   "headers": {},
+   "body": "",
+   "response": {
+    "headers": {
+     "Cache-Control": "private=\"x-a, x-b\", max-age=9"
+    }
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/pf",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 2,
+  "redis": []
+ },
+ {
+  "case": {
+   "name": "no-cache field",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fncf",
+   "headers": {},
+   "body": "",
+   "response": {
+    "headers": {
+     "Cache-Control": "no-cache=\"set-cookie\""
+    }
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/ncf",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 2,
+  "redis": []
+ },
+ {
+  "case": {
+   "name": "unknown directive",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fud",
+   "headers": {},
+   "body": "",
+   "response": {
+    "headers": {
+     "Cache-Control": "must-revalidate, x=\"a, b\", max-age=11"
+    }
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/ud",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:33F8CD8E32ABE60EEB2A54E62DC235E38EAEFD46F3A68151B2903E5A60D699DE:b",
+    "answer",
+    310
+   ],
+   [
+    "plat-cache:33F8CD8E32ABE60EEB2A54E62DC235E38EAEFD46F3A68151B2903E5A60D699DE:m",
+    "<now>|11|text/plain",
+    310
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "malformed max-age",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fmm",
+   "headers": {},
+   "body": "",
+   "response": {
+    "headers": {
+     "Cache-Control": "max-age=abc"
+    }
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/mm",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:5703176AF44367AED3F6CDEC93267087A9414E685CF3C0E09BD95C541C22E484:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:5703176AF44367AED3F6CDEC93267087A9414E685CF3C0E09BD95C541C22E484:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "content type",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fct",
+   "headers": {},
+   "body": "",
+   "response": {
+    "headers": {
+     "Content-Type": "application/json; charset=utf-8"
+    },
+    "body": "{\"ok\":true}"
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/ct",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "application/json; charset=utf-8"
+   },
+   "body": "{\"ok\":true}"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "application/json; charset=utf-8"
+   },
+   "body": "{\"ok\":true}"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:2BA56165C83D12CF19A26D66D89DC5CE2C7B8AD2DD57B360FAE12B1732794825:b",
+    "{\"ok\":true}",
+    330
+   ],
+   [
+    "plat-cache:2BA56165C83D12CF19A26D66D89DC5CE2C7B8AD2DD57B360FAE12B1732794825:m",
+    "<now>|30|application/json; charset=utf-8",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "no content type",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fnct",
+   "headers": {},
+   "body": "",
+   "response": {
+    "headers": {
+     "Content-Type": null
+    }
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/nct",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "application/octet-stream"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "application/octet-stream"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:6D40B75147C879C391E50C1DCB59B292BC5860E08CBCDFD614F23EA6851204A2:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:6D40B75147C879C391E50C1DCB59B292BC5860E08CBCDFD614F23EA6851204A2:m",
+    "<now>|30|application/octet-stream",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "created",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fcreated",
+   "headers": {},
+   "body": "",
+   "response": {
+    "status": 201
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/created",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 201,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:563128881F42DD988D3FE70051EC0B332FED453D952982D9FA65520B49871B30:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:563128881F42DD988D3FE70051EC0B332FED453D952982D9FA65520B49871B30:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "no content",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2F204",
+   "headers": {},
+   "body": "",
+   "response": {
+    "status": 204,
+    "body": ""
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/204",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 204,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": ""
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": ""
+  },
+  "upstreamCallsForBoth": 1,
+  "redis": [
+   [
+    "plat-cache:10F23AD4ED08B584FD03FF9DBC134CC249E3F81BD003A17DB98C529521C7467E:b",
+    "",
+    330
+   ],
+   [
+    "plat-cache:10F23AD4ED08B584FD03FF9DBC134CC249E3F81BD003A17DB98C529521C7467E:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "not found",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2F404",
+   "headers": {},
+   "body": "",
+   "response": {
+    "status": 404
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/404",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 404,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 404,
+   "headers": {
+    "X-Cache": "MISS",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 2,
+  "redis": []
+ },
+ {
+  "case": {
+   "name": "server error",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2F500",
+   "headers": {},
+   "body": "",
+   "response": {
+    "status": 500
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/500",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 500,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 500,
+   "headers": {
+    "X-Cache": "MISS",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 2,
+  "redis": []
+ },
+ {
+  "case": {
+   "name": "redirect",
+   "method": "GET",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fmoved",
+   "headers": {
+    "X-Trace": "t"
+   },
+   "body": "",
+   "response": {
+    "status": 302,
+    "headers": {
+     "Location": "/target?x=1"
+    }
+   }
+  },
+  "upstream": [
+   {
+    "method": "GET",
+    "target": "/moved",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ],
+     [
+      "x-trace",
+      "t"
+     ]
+    ],
+    "body": ""
+   },
+   {
+    "method": "GET",
+    "target": "/target?x=1",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ],
+     [
+      "x-trace",
+      "t"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 2,
+  "redis": [
+   [
+    "plat-cache:1FDEFBC8431040704F3662EA65AE0CCEB2D1F47E3AE118462502BA4AEF1CD533:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:1FDEFBC8431040704F3662EA65AE0CCEB2D1F47E3AE118462502BA4AEF1CD533:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "redirected post",
+   "method": "POST",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fpmoved",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"a\":1}",
+   "response": {
+    "status": 302,
+    "headers": {
+     "Location": "/target"
+    }
+   }
+  },
+  "upstream": [
+   {
+    "method": "POST",
+    "target": "/pmoved",
+    "headers": [
+     [
+      "content-length",
+      "7"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": "{\"a\":1}"
+   },
+   {
+    "method": "GET",
+    "target": "/target",
+    "headers": [
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": ""
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 2,
+  "redis": [
+   [
+    "plat-cache:4BFAD047003C3175B1954F52C8B0D6C906F044C31F0A4E37FADF28F13AFFFA4B:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:4BFAD047003C3175B1954F52C8B0D6C906F044C31F0A4E37FADF28F13AFFFA4B:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "307 post",
+   "method": "POST",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fpmoved7",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": "{\"a\":1}",
+   "response": {
+    "status": 307,
+    "headers": {
+     "Location": "/target"
+    }
+   }
+  },
+  "upstream": [
+   {
+    "method": "POST",
+    "target": "/pmoved7",
+    "headers": [
+     [
+      "content-length",
+      "7"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": "{\"a\":1}"
+   },
+   {
+    "method": "POST",
+    "target": "/target",
+    "headers": [
+     [
+      "content-length",
+      "7"
+     ],
+     [
+      "content-type",
+      "application/json"
+     ],
+     [
+      "host",
+      "upstream:8080"
+     ]
+    ],
+    "body": "{\"a\":1}"
+   }
+  ],
+  "first": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "MISS",
+    "Age": "0",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "second": {
+   "status": 200,
+   "headers": {
+    "X-Cache": "HIT",
+    "Content-Type": "text/plain"
+   },
+   "body": "answer"
+  },
+  "upstreamCallsForBoth": 2,
+  "redis": [
+   [
+    "plat-cache:F9863B313790809507A998CA6A9BEAE7CACDA7C436DDA4D9C27B1E75EF2457EF:b",
+    "answer",
+    330
+   ],
+   [
+    "plat-cache:F9863B313790809507A998CA6A9BEAE7CACDA7C436DDA4D9C27B1E75EF2457EF:m",
+    "<now>|30|text/plain",
+    330
+   ]
+  ]
+ },
+ {
+  "case": {
+   "name": "missing url",
+   "method": "GET",
+   "target": "/cache",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [],
+  "first": {
+   "status": 400,
+   "headers": {},
+   "body": "missing 'url' query parameter"
+  },
+  "second": {
+   "status": 400,
+   "headers": {},
+   "body": "missing 'url' query parameter"
+  },
+  "upstreamCallsForBoth": 0,
+  "redis": []
+ },
+ {
+  "case": {
+   "name": "blank url",
+   "method": "GET",
+   "target": "/cache?url=%20",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [],
+  "first": {
+   "status": 400,
+   "headers": {},
+   "body": "missing 'url' query parameter"
+  },
+  "second": {
+   "status": 400,
+   "headers": {},
+   "body": "missing 'url' query parameter"
+  },
+  "upstreamCallsForBoth": 0,
+  "redis": []
+ },
+ {
+  "case": {
+   "name": "unsupported scheme",
+   "method": "GET",
+   "target": "/cache?url=ftp%3A%2F%2Fupstream%2Fx",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [],
+  "first": {
+   "status": 502,
+   "headers": {},
+   "body": "upstream unavailable"
+  },
+  "second": {
+   "status": 502,
+   "headers": {},
+   "body": "upstream unavailable"
+  },
+  "upstreamCallsForBoth": 0,
+  "redis": []
+ },
+ {
+  "case": {
+   "name": "unknown path",
+   "method": "GET",
+   "target": "/nope",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [],
+  "first": {
+   "status": 404,
+   "headers": {},
+   "body": ""
+  },
+  "second": {
+   "status": 404,
+   "headers": {},
+   "body": ""
+  },
+  "upstreamCallsForBoth": 0,
+  "redis": []
+ },
+ {
+  "case": {
+   "name": "delete",
+   "method": "DELETE",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fdel",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [],
+  "first": {
+   "status": 405,
+   "headers": {
+    "Allow": "GET, POST, PUT"
+   },
+   "body": ""
+  },
+  "second": {
+   "status": 405,
+   "headers": {
+    "Allow": "GET, POST, PUT"
+   },
+   "body": ""
+  },
+  "upstreamCallsForBoth": 0,
+  "redis": []
+ },
+ {
+  "case": {
+   "name": "head",
+   "method": "HEAD",
+   "target": "/cache?url=http%3A%2F%2Fupstream%3A8080%2Fhead",
+   "headers": {},
+   "body": "",
+   "response": {}
+  },
+  "upstream": [],
+  "first": {
+   "status": 405,
+   "headers": {
+    "Allow": "GET, POST, PUT"
+   },
+   "body": ""
+  },
+  "second": {
+   "status": 405,
+   "headers": {
+    "Allow": "GET, POST, PUT"
+   },
+   "body": ""
+  },
+  "upstreamCallsForBoth": 0,
+  "redis": []
+ }
+]
