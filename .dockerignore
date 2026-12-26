@@ -1,4 +1,5 @@
-**/bin/
-**/obj/
+target/
 .git/
-TestResults/
+.github/
+checks/
+deploy/

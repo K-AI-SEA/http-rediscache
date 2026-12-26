@@ -11,7 +11,10 @@ Direct runtime dependencies (the release SBOM additionally lists transitive pack
 
 | Package | Licence |
 |---|---|
-| StackExchange.Redis | MIT |
-| AspNetCore.HealthChecks.Redis | Apache-2.0 |
-| OpenTelemetry (Extensions.Hosting, Exporter.OpenTelemetryProtocol, Instrumentation.AspNetCore / Http / StackExchangeRedis) | Apache-2.0 |
-| .NET runtime and ASP.NET Core (base image `mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled`) | MIT |
+| axum, tokio, tokio-util, tracing, tracing-opentelemetry, tracing-subscriber | MIT |
+| anyhow, reqwest, serde_json, sha2, url, uuid | MIT or Apache-2.0 |
+| redis (redis-rs) | BSD-3-Clause |
+| opentelemetry, opentelemetry-http, opentelemetry-otlp, opentelemetry_sdk | Apache-2.0 |
+| rustls | Apache-2.0, ISC or MIT |
+| aws-lc-rs | ISC and Apache-2.0 |
+| Base image `gcr.io/distroless/cc-debian13` (glibc, libgcc: LGPL / GPL with the runtime exception) | see the image |
